@@ -9,14 +9,14 @@ import ArquitecturaComponent from './components/pages/arquitectura/arquitectura'
 import Error404Component from './components/pages/error404/error404';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'portfolio', pathMatch: 'full' },
-    { path: 'portfolio', loadComponent: () => import('./components/pages/portofolio/portofolio') },
+    { path: '', loadComponent: () => import('./components/pages/portofolio/portofolio') },
+    //{ path: 'portfolio', loadComponent: () => import('./components/pages/portofolio/portofolio') },
     { path: 'about', loadComponent: () => import('./components/pages/about/about') },
     { path: 'experience', component: ExperienceComponent },
     { path: 'arquitectura', component: ArquitecturaComponent },
     { path: 'projects', component: ProjectsComponent },
     { path: 'skills', component: SkillsComponent },
     { path: 'contact', component: ContactComponent },
-    { path: '404', component: Error404Component },
-    { path: '**', redirectTo: '404', pathMatch: 'full' },
+    { path: 'error404', loadComponent: () => import('./components/pages/error404/error404') },
+    { path: '**', redirectTo: 'error404', pathMatch: 'full' },
 ];
