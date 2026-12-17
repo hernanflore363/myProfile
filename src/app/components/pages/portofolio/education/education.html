@@ -1,0 +1,163 @@
+<section id="education" class="education-section" [class.visible]="isVisible()">
+    <div class="education-container">
+        <!-- ENCABEZADO -->
+        <header class="section-header">
+            <div class="section-label">
+                <span>07 / FORMACIÓN Y CERTIFICACIONES</span>
+                <span class="label-secondary">EDUCACIÓN</span>
+            </div>
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">
+                        APRENDIZAJE CONTINUO
+                    </span>
+                    <h2>
+                        El conocimiento<br />
+                        <span>impulsa la evolución.</span>
+                    </h2>
+                </div>
+                <p class="section-description">
+                    Una base académica y un proceso constante de aprendizaje
+                    que fortalecen mi capacidad para diseñar, desarrollar
+                    e implementar soluciones tecnológicas.
+                </p>
+            </div>
+        </header>
+        <!-- FORMACIÓN ACADÉMICA -->
+        <div class="education-block">
+            <div class="block-heading">
+                <div class="block-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="m2 9 10-5 10 5-10 5L2 9Z" />
+                        <path d="M6 11v5c3.5 3 8.5 3 12 0v-5" />
+                        <path d="M22 9v6" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="block-eyebrow">01 / EDUCACIÓN</span>
+                    <h3>Formación académica</h3>
+                    <p>Conocimientos y fundamentos de ingeniería.</p>
+                </div>
+            </div>
+            <div class="education-grid">
+                @for (item of education; track item.number; let i = $index) {
+                <article class="education-card" [style.--item-index]="i">
+                    <div class="education-card-top">
+                        <span class="card-number">
+                            -{{ item.number }}
+                        </span>
+                        <span class="education-type">
+                            {{ item.type }}
+                        </span>
+                    </div>
+                    <div class="education-card-content">
+                        <h4>{{ item.degree }}</h4>
+                        <span class="education-institution">
+                            {{ item.institution }}
+                        </span>
+                        <p>{{ item.description }}</p>
+                    </div>
+                    <div class="education-card-footer">
+                        <span class="education-period">
+                            {{ item.period }}
+                        </span>
+                        @if (item.status) {
+                        <span class="education-status">
+                            {{ item.status }}
+                        </span>
+                        }
+                    </div>
+                </article>
+                }
+            </div>
+        </div>
+        <!-- CERTIFICACIONES -->
+        <div class="certifications-block">
+            <div class="block-heading">
+                <div class="block-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path
+                            d="M12 3 14.5 5l3.2-.2.7 3 2.4 2-1.2 3 1.2 3-2.4 2-.7 3-3.2-.2L12 23l-2.5-2-3.2.2-.7-3-2.4-2 1.2-3-1.2-3 2.4-2 .7-3 3.2.2L12 3Z" />
+                        <path d="m9 12 2 2 4-4" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="block-eyebrow">02 / ESPECIALIZACIÓN</span>
+                    <h3>Certificaciones y formación técnica</h3>
+                    <p>
+                        Actualización profesional y especialización tecnológica.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="certifications-list">
+
+                @for (item of certifications; track item.number; let i = $index) {
+
+                <article class="certification-item" [style.--item-index]="i">
+
+                    <div class="certification-number">
+                        {{ item.number }}
+                    </div>
+
+                    <div class="certification-content">
+
+                        <span class="certification-category">
+                            {{ item.category }}
+                        </span>
+
+                        <h4>{{ item.name }}</h4>
+
+                        <p>{{ item.description }}</p>
+
+                        <span class="certification-institution">
+                            {{ item.institution }}
+                        </span>
+
+                    </div>
+
+                    <div class="certification-year">
+                        {{ item.year }}
+                    </div>
+
+                </article>
+
+                }
+
+            </div>
+
+        </div>
+
+        <!-- FILOSOFÍA -->
+        <div class="learning-banner">
+
+            <div class="learning-symbol">
+                <span>+</span>
+            </div>
+
+            <div class="learning-content">
+
+                <span>COMPROMISO CON EL APRENDIZAJE</span>
+
+                <h3>
+                    Aprender, experimentar y
+                    <strong>evolucionar constantemente.</strong>
+                </h3>
+
+                <p>
+                    La tecnología cambia continuamente. Mantenerse actualizado
+                    es parte fundamental de construir soluciones relevantes,
+                    seguras y sostenibles.
+                </p>
+
+            </div>
+
+            <div class="learning-index">
+                07 / KNOWLEDGE
+            </div>
+
+        </div>
+
+    </div>
+</section>

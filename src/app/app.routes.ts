@@ -10,6 +10,7 @@ import Error404Component from './components/pages/error404/error404';
 
 export const routes: Routes = [
     { path: '', component: HomeComponent },
+    { path: 'portofolio', loadComponent: () => import('./components/pages/portofolio/portofolio') },
     { path: 'about', component: AboutComponent },
     { path: 'experience', component: ExperienceComponent },
     { path: 'arquitectura', component: ArquitecturaComponent },

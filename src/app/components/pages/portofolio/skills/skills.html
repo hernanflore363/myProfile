@@ -1,0 +1,69 @@
+<section id="skills" class="skills-section" [class.is-visible]="isVisible()">
+    <div class="skills-container">
+        <!-- ENCABEZADO -->
+        <header class="section-header">
+            <div class="section-index">
+                <span class="index-line"></span>
+                <span>02 / COMPETENCIAS TÉCNICAS</span>
+            </div>
+            <span class="section-category">
+                DOMINIO TECNOLÓGICO
+            </span>
+        </header>
+        <!-- INTRODUCCIÓN -->
+        <div class="skills-intro">
+
+            <div class="intro-heading">
+                <p class="eyebrow">TECNOLOGÍAS Y HERRAMIENTAS</p>
+
+                <h2>
+                    Tecnología para
+                    <span>construir soluciones.</span>
+                </h2>
+            </div>
+            <p class="intro-description">
+                Un conjunto de competencias orientadas al diseño,
+                desarrollo, integración y evolución de soluciones
+                tecnológicas empresariales.
+            </p>
+
+        </div>
+        <!-- CATEGORÍAS DE COMPETENCIAS -->
+        <div class="skills-grid">
+
+            @for (category of skillCategories; track category.number; let i = $index) {
+            <article class="skill-card" [class.featured]="category.featured" [style.--card-index]="i">
+                <div class="card-header">
+                    <span class="card-number">
+                        {{ category.number }}
+                    </span>
+                    <span class="card-indicator"></span>
+                </div>
+                <div class="card-content">
+                    <h3>{{ category.title }}</h3>
+                    <p>{{ category.description }}</p>
+                    <div class="technology-list">
+                        @for (technology of category.technologies; track technology) {
+                        <span class="technology-tag">
+                            {{ technology }}
+                        </span>
+                        }
+                    </div>
+                </div>
+                <div class="card-bottom">
+                    <span>ÁREA DE COMPETENCIA</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+            </article>
+            }
+        </div>
+        <!-- PIE DE SECCIÓN -->
+        <footer class="skills-footer">
+            <span class="footer-indicator"></span>
+
+            <span>
+                DE LOS PRINCIPIOS DE INGENIERÍA A LOS SISTEMAS EN PRODUCCIÓN
+            </span>
+        </footer>
+    </div>
+</section>

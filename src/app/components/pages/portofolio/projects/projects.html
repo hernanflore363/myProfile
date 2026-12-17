@@ -1,0 +1,102 @@
+<section id="projects" class="projects-section" [class.visible]="isVisible()">
+    <div class="projects-container">
+        <!-- Encabezado -->
+        <header class="section-header">
+            <div class="section-label">
+                <span class="section-number">04</span>
+                <span class="section-divider"></span>
+                <span>PROYECTOS DESTACADOS</span>
+            </div>
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">EXPERIENCIA EN ACCIÓN</span>
+                    <h2>
+                        Tecnología que<br />
+                        <span>resuelve problemas.</span>
+                    </h2>
+                </div>
+                <p class="section-description">
+                    Una selección de proyectos en los que la ingeniería de software,
+                    la integración de sistemas y la visión arquitectónica se convierten
+                    en soluciones para necesidades reales del negocio.
+                </p>
+            </div>
+        </header>
+        <!-- Introducción -->
+        <div class="projects-intro">
+            <span class="intro-line"></span>
+            <p>
+                EXPERIENCIA MULTIDISCIPLINARIA
+                <span>·</span>
+                SOLUCIONES EMPRESARIALES
+                <span>·</span>
+                INGENIERÍA DE SOFTWARE
+            </p>
+        </div>
+        <!-- Proyectos -->
+        <div class="projects-grid">
+            @for (project of projects; track project.number) {
+            <article class="project-card" [class.featured]="project.featured">
+                <div class="project-card-top">
+                    <span class="project-number">
+                        {{ project.number }}
+                    </span>
+                    <span class="project-status">
+                        {{ project.status }}
+                    </span>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">
+                        {{ project.category }}
+                    </span>
+                    <h3>{{ project.name }}</h3>
+                    <h4>{{ project.subtitle }}</h4>
+                    <p class="project-description">
+                        {{ project.description }}
+                    </p>
+                    <!-- Características -->
+                    <div class="project-highlights">
+                        <span class="highlights-label">
+                            CONTRIBUCIONES Y CAPACIDADES
+                        </span>
+                        <ul>
+                            @for (highlight of project.highlights; track highlight) {
+                            <li>
+                                <span class="highlight-marker"></span>
+                                {{ highlight }}
+                            </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <!-- Tecnologías -->
+                <div class="project-footer">
+                    <span class="technologies-label">
+                        TECNOLOGÍAS
+                    </span>
+                    <div class="technology-list">
+                        @for (technology of project.technologies; track technology) {
+                        <span class="technology-tag">
+                            {{ technology }}
+                        </span>
+                        }
+                    </div>
+                </div>
+            </article>
+            }
+        </div>
+        <!-- Cierre -->
+        <div class="projects-bottom">
+            <div class="bottom-decoration">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <p>
+                CADA PROYECTO ES UNA OPORTUNIDAD PARA
+                <strong>DISEÑAR MEJOR, INTEGRAR MÁS Y CONSTRUIR VALOR.</strong>
+            </p>
+            <span class="bottom-index">04 / 05</span>
+        </div>
+    </div>
+</section>

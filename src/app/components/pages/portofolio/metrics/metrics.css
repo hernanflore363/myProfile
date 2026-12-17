@@ -1,0 +1,487 @@
+:host {
+    display: block;
+
+    --bg: #081326;
+    --surface: #10213b;
+    --surface-hover: #152b49;
+    --accent: #7d2444;
+    --rose: #d987a0;
+    --text: #eef3fa;
+    --muted: #94a3b8;
+    --border: rgba(188, 204, 225, 0.13);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   SECTION
+======================================== */
+
+.expertise-section {
+    position: relative;
+    padding: 95px 24px 85px;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.expertise-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    color: var(--rose);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 23px;
+}
+
+.eyebrow-line {
+    width: 32px;
+    height: 1px;
+    background: var(--rose);
+}
+
+.heading-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.heading-content h2 {
+    max-width: 650px;
+    margin: 0;
+
+    color: var(--text);
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    font-weight: 800;
+}
+
+.heading-content h2 span {
+    color: var(--rose);
+}
+
+.heading-content p {
+    max-width: 390px;
+    margin: 0 0 5px;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   GRID
+======================================== */
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.expertise-card {
+    --card-index: 0;
+
+    position: relative;
+    min-height: 310px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 25px 22px 22px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(145deg,
+            rgba(21, 43, 73, 0.8),
+            rgba(12, 29, 52, 0.95));
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s cubic-bezier(.2, .7, .2, 1),
+        border-color 0.35s ease,
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Aparece una tarjeta después de otra */
+
+.expertise-section.is-visible .expertise-card {
+    opacity: 1;
+    transform: translateY(0);
+
+    transition-delay: calc(var(--card-index) * 130ms);
+}
+
+/* Brillo sutil */
+
+.expertise-card::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+
+    width: 200px;
+    height: 200px;
+
+    border-radius: 50%;
+    background: rgba(125, 36, 68, 0.14);
+    filter: blur(55px);
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.expertise-card:hover {
+    transform: translateY(-9px) !important;
+    background: var(--surface-hover);
+    border-color: rgba(217, 135, 160, 0.55);
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.2),
+        0 0 25px rgba(125, 36, 68, 0.12);
+}
+
+.expertise-card:hover::before {
+    opacity: 1;
+}
+
+/* ========================================
+   CARD TOP
+======================================== */
+
+.card-top {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.card-number {
+    color: var(--rose);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(125, 36, 68, 0.18);
+    border: 1px solid rgba(217, 135, 160, 0.23);
+
+    border-radius: 4px;
+
+    color: var(--rose);
+
+    transition:
+        transform 0.4s ease,
+        background 0.4s ease;
+}
+
+.card-icon svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.expertise-card:hover .card-icon {
+    transform: rotate(-8deg) scale(1.1);
+    background: rgba(125, 36, 68, 0.4);
+}
+
+/* ========================================
+   CARD CONTENT
+======================================== */
+
+.card-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 38px;
+}
+
+.card-content h3 {
+    max-width: 230px;
+    margin: 0 0 15px;
+
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+}
+
+.card-content p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ========================================
+   CARD FOOTER
+======================================== */
+
+.card-footer {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 28px;
+}
+
+.keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.keyword-list span {
+    padding: 6px 8px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(188, 204, 225, 0.1);
+
+    color: #aab9cc;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+}
+
+.card-arrow {
+    flex-shrink: 0;
+
+    width: 27px;
+    height: 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--rose);
+
+    opacity: 0.55;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.card-arrow svg {
+    width: 17px;
+    height: 17px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.expertise-card:hover .card-arrow {
+    opacity: 1;
+    transform: translate(3px, -3px);
+}
+
+/* ========================================
+   BOTTOM ACCENT
+======================================== */
+
+.card-bottom-line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: linear-gradient(90deg,
+            var(--accent),
+            var(--rose));
+
+    transition: width 0.5s ease;
+}
+
+.expertise-card:hover .card-bottom-line {
+    width: 100%;
+}
+
+/* ========================================
+   SECTION FOOTER
+======================================== */
+
+.expertise-footer {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 30px;
+}
+
+.expertise-footer p {
+    margin: 0;
+
+    color: #8295ae;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.footer-indicator {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: var(--rose);
+
+    box-shadow: 0 0 10px rgba(217, 135, 160, 0.5);
+}
+
+.footer-line {
+    width: 45px;
+    height: 1px;
+    background: var(--border);
+}
+
+.footer-label {
+    color: #64748b;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+    .expertise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .expertise-card {
+        min-height: 285px;
+    }
+}
+
+@media (max-width: 700px) {
+    .expertise-section {
+        padding: 70px 22px;
+    }
+
+    .heading-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .heading-content p {
+        max-width: 500px;
+    }
+
+    .expertise-grid {
+        gap: 12px;
+    }
+
+    .expertise-card {
+        min-height: 290px;
+        padding: 19px 16px;
+    }
+
+    .card-content h3 {
+        font-size: 16px;
+    }
+
+    .card-content p {
+        font-size: 11px;
+    }
+
+    .keyword-list span {
+        font-size: 8px;
+        padding: 5px 6px;
+    }
+
+    .expertise-footer {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 430px) {
+    .expertise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expertise-card {
+        min-height: 250px;
+    }
+
+    .card-content {
+        margin-top: 30px;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .expertise-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .expertise-card:hover {
+        transform: none !important;
+    }
+}

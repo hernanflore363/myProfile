@@ -1,0 +1,141 @@
+
+<section id="about" class="about-section" [class.is-visible]="isVisible()">
+  <div class="about-container">
+    <!-- ENCABEZADO DE LA SECCIÓN -->
+    <div class="section-header">
+      <div class="section-index">
+        <span class="index-line"></span>
+        <span>01 / PERFIL PROFESIONAL</span>
+      </div>
+      <span class="section-category">SOBRE MÍ</span>
+    </div>
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="about-grid">
+      <!-- COLUMNA IZQUIERDA -->
+      <div class="about-main">
+        <p class="eyebrow">
+          ARQUITECTO DE SOFTWARE · INGENIERO SÉNIOR
+        </p>
+        <h2>
+          Construyendo tecnología
+          <span>con visión de futuro.</span>
+        </h2>
+        <div class="about-description text-justify">
+          <p class="description-primary">
+            Soy Ingeniero en Informática y Arquitecto de Software,
+            con más de <strong>12 años de experiencia</strong>
+            participando en el diseño, desarrollo e implementación
+            de soluciones tecnológicas.
+          </p>
+          <p>
+            Mi experiencia combina la visión arquitectónica con la
+            capacidad de ejecución técnica, trabajando en el diseño
+            de arquitecturas de software, desarrollo backend,
+            integración de sistemas y construcción de servicios
+            distribuidos.
+          </p>
+          <p>
+            Me enfoco en crear soluciones que respondan a necesidades
+            reales del negocio, aplicando buenas prácticas de ingeniería,
+            arquitecturas escalables y tecnologías que permitan
+            construir sistemas mantenibles y preparados para evolucionar.
+          </p>
+          <p>
+            Creo que la tecnología aporta verdadero valor cuando
+            combina una arquitectura bien diseñada, una implementación
+            sólida y una comprensión clara de los objetivos del negocio.
+          </p>
+        </div>
+        <div class="about-signature">
+          <span class="signature-line"></span>
+          <span>INGENIERÍA CON PROPÓSITO</span>
+        </div>
+      </div>
+      <!-- COLUMNA DERECHA -->
+      <aside class="about-sidebar">
+        <!-- TARJETA DE PERFIL -->
+        <div class="profile-card">
+          <div class="profile-card-header">
+            <span class="card-indicator"></span>
+            <span>RESUMEN PROFESIONAL</span>
+          </div>
+          <div class="experience-block">
+            <span class="experience-number">12+</span>
+            <span class="experience-label">
+              AÑOS DE EXPERIENCIA
+            </span>
+          </div>
+          <div class="profile-divider"></div>
+          <div class="profile-details">
+            <div class="detail-item">
+              <span class="detail-label">PROFESIÓN</span>
+              <span class="detail-value">
+                Ingeniero en Informática
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">ESPECIALIDAD</span>
+              <span class="detail-value">
+                Arquitectura de Software
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">UBICACIÓN</span>
+              <span class="detail-value">
+                Santa Cruz, Bolivia
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">MODALIDAD</span>
+              <span class="detail-value">
+                Remoto · Internacional
+              </span>
+            </div>
+          </div>
+        </div>
+        <!-- ÁREAS DE ESPECIALIZACIÓN -->
+        <div class="focus-card">
+          <div class="focus-heading">
+            <span>ÁREAS DE ESPECIALIZACIÓN</span>
+            <span class="focus-symbol">↗</span>
+          </div>
+          @for (focus of profileFocus; track focus.label) {
+            <div class="focus-group">
+
+              <h3>{{ focus.label }}</h3>
+
+              <div class="focus-tags">
+                @for (
+                  technology of focus.technologies;
+                  track technology
+                ) {
+                  <span>{{ technology }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </aside>
+    </div>
+    <!-- FORTALEZAS PROFESIONALES -->
+    <div class="highlights-section">
+
+      <div class="highlights-heading">
+        <span>MI ENFOQUE PROFESIONAL</span>
+        <span class="heading-line"></span>
+      </div>
+      <div class="highlights-grid">
+        @for (item of highlights; track item.number; let i = $index) {
+          <article class="highlight-card" [style.--card-index]="i">
+            <span class="highlight-number">
+              {{ item.number }}
+            </span>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+            <span class="highlight-arrow">↗</span>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>
