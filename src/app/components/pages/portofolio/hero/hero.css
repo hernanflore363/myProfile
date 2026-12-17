@@ -2,7 +2,7 @@
   display: block;
   --hero-bg: #081326;
   --hero-panel: #10213b;
-  --hero-accent: #7d2444;
+  --hero-accent: #DC143C;
   --hero-rose: #d987a0;
   --hero-text: #eef3fa;
   --hero-muted: #aab9cc;
@@ -154,7 +154,7 @@
 .primary-button:hover {
   background: #a53b5d;
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px #7d244455;
+  box-shadow: 0 12px 30px #DC143C;
 }
 
 .primary-button svg {

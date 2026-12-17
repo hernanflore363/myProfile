@@ -1,0 +1,76 @@
+:host {
+  display: block;
+  --hero-bg: #081326;
+  --hero-panel: #10213b;
+  --hero-accent: #7d2444;
+  --hero-rose: #d987a0;
+  --hero-text: #eef3fa;
+  --hero-muted: #aab9cc;
+  --hero-line: rgba(188, 204, 225, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}/* Gradient text */
+.gradient-text {
+    background: linear-gradient(90deg,
+            #c084fc 0%,
+            crimson 50%,
+            #f472b6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Glass effect */
+.glass {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.glass:hover {
+  background: rgba(220, 20, 60, 0.07);
+  border-color: rgba(220, 20, 60, 0.35);
+  transform: translateY(-3px);
+}
+
+/* Primary button */
+.primary-btn {
+    padding: 14px 22px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #9333ea, #db2777);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(219, 39, 119, 0.3);
+}
+
+/* Secondary button */
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 14px 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e2e8f0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+    border-color: #c084fc;
+    color: #c084fc;
+    background: rgba(192, 132, 252, 0.06);
+}

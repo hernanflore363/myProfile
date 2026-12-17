@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, PLATFORM_ID, signal } from '@angular/core';
 
 @Component({
   selector: 'app-about',
@@ -7,37 +8,34 @@ import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, sig
   styleUrl: './about.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export default class About {
-  private readonly elementRef = inject(ElementRef);
-  private readonly destroyRef = inject(DestroyRef);
+export default class About implements AfterViewInit {
 
-  isVisible = signal(false);
+  private platformId = inject(PLATFORM_ID);
 
   ngAfterViewInit(): void {
+
+    // Ejecutar solamente en el navegador
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            this.isVisible.set(true);
-            observer.disconnect();
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.15
+        threshold: 0.2
       }
     );
 
-    const element = this.elementRef.nativeElement.querySelector(
-      '.profile-intro'
-    );
-
-    if (element) {
+    document.querySelectorAll('.reveal').forEach((element) => {
       observer.observe(element);
-    }
-
-    this.destroyRef.onDestroy(() => {
-      observer.disconnect();
     });
+
   }
 }

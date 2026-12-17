@@ -1,3 +1,40 @@
+<!-- Background grid -->
+<div class="fixed inset-0 pointer-events-none grid-bg opacity-50"></div>
+<!-- Navbar -->
+<header class="fixed top-0 z-50 w-full border-b border-white/0 bg-[#081326]/4 backdrop-blur-xl">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-3">
+      <div class="w-10 h-10 border border-[#DC143C] text-[#DC143C] grid place-items-center font-extrabold">
+        HFR
+      </div>
+      <div>
+        <div class="text-sm font-extrabold tracking-wider text-white">
+          HERNÁN FLORES RAMIREZ
+        </div>
+        <div class="text-[9px] tracking-[3px] text-slate-400">
+          SOFTWARE ARCHITECTURE
+        </div>
+      </div>
+    </a>
+    <!-- Desktop navigation -->
+    <div class="hidden md:flex gap-6 items-center text-xs text-slate-300">
+      <a routerLinkActive="active" routerLink="/" class="nav-link">Perfil</a>
+      <a routerLink="/about" class="nav-link">Perfil</a>
+      <a routerLink="/expertise" class="nav-link">Especialidades</a>
+      <a routerLink="/projects" class="nav-link">Proyectos</a>
+      <a routerLink="/experience" class="nav-link">Experiencia</a>
+      <a routerLink="/education" class="nav-link">Formación</a>
+      <a routerLink="/contact" class="primary-btn !py-3">
+        CONTACTAR ↗
+      </a>
+    </div>
+
+  </nav>
+
+</header>
+
+
 <app-hero/>
 <app-metrics/>
 <app-about/>
