@@ -1,31 +1,103 @@
-<section class="py-32 px-6 text-center">
-  <!-- FOTO -->
-  <div class="flex justify-center md:justify-end">
-    <div class="w-48 h-48 md:w-72 md:h-72 rounded-full overflow-hidden border border-gray-700 shadow-lg">
-      <img 
-        src="./images/yo.png" 
-        alt="Hernán Flores Ramírez"
-        class="w-full md:w-75 h-full md:h-75 object-cover"
-      />
+
+<section class="min-h-screen px-6 md:px-10 pt-28 md:pt-32 pb-20">
+
+  <div class="max-w-6xl mx-auto">
+
+    <!-- PRESENTACIÓN PROFESIONAL -->
+    <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+      <!-- FOTO -->
+      <div class="flex justify-center md:justify-end">
+        <div class="w-48 h-48 md:w-72 md:h-72 rounded-full overflow-hidden border border-gray-700 shadow-lg">
+          <img 
+            src="./images/yo-image.png" 
+            alt="Hernán Flores Ramírez"
+            class="w-full md:w-72 h-full md:h-72 object-cover"
+          />
+        </div>
+      </div>
+
+      <!-- PRESENTACIÓN -->
+      <div class="text-center md:text-left">
+        <span class="inline-block text-sm tracking-widest uppercase text-rose-400 font-semibold mb-5">
+          Arquitecto de Software
+        </span>
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight">
+          Hernán Flores Ramírez
+        </h1>
+        <h2 class="text-xl md:text-2xl mt-6 font-medium text-gray-300">
+          Arquitecto de Software especializado en sistemas empresariales
+          y financieros de alta demanda, con enfoque en arquitecturas
+          escalables, resilientes y de alto rendimiento.
+        </h2>
+        <p class="text-base md:text-lg text-gray-400 mt-5 leading-relaxed">
+          Diseño y construyo soluciones tecnológicas para plataformas
+          financieras, pagos digitales y sistemas distribuidos, integrando
+          microservicios, arquitecturas orientadas a eventos y tecnologías
+          cloud-native.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <a routerLink="/skills" class="px-6 py-3 bg-white text-black rounded-full font-medium hover:scale-105 transition">
+            Explorar competencias
+          </a>
+          <a href="mailto:hernanfloresramirez1987@gmail.com"
+            class="px-6 py-3 border border-gray-500 rounded-full
+                   hover:bg-gray-800 transition">
+            Contáctame
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- SOBRE MÍ -->
+    <div class="mt-24 md:mt-32 border-t border-gray-800 pt-16">
+      <div class="max-w-4xl mx-auto">
+        <span class="text-sm tracking-widest uppercase text-rose-400 font-semibold">
+          Perfil profesional
+        </span>
+        <h2 class="text-3xl md:text-5xl font-bold mt-4">
+          Sobre mí
+        </h2>
+        <p class="text-lg md:text-xl text-gray-300 mt-8 leading-relaxed">
+          Mi experiencia se centra en el diseño, desarrollo e integración
+          de sistemas empresariales complejos, conectando diferentes
+          dominios mediante APIs desacopladas, servicios distribuidos
+          y mecanismos de comunicación asíncrona.
+        </p>
+        <p class="text-base md:text-lg text-gray-400 mt-6 leading-relaxed">
+          Combino visión arquitectónica y experiencia práctica en
+          desarrollo backend para construir soluciones que priorizan
+          el rendimiento, la disponibilidad, la seguridad y la
+          mantenibilidad.
+        </p>
+        <p class="text-base md:text-lg text-gray-400 mt-6 leading-relaxed">
+          También participo en la definición de estándares técnicos,
+          evaluación de alternativas arquitectónicas y validación
+          de soluciones mediante pruebas de concepto, métricas
+          y monitoreo.
+        </p>
+      </div>
+    </div>
+    <!-- ÁREAS DE ESPECIALIZACIÓN -->
+    <div class="mt-20">
+      <h3 class="text-2xl font-semibold mb-8">
+        Áreas de especialización
+      </h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        @for (item of [
+          'Arquitectura de Software',
+          'Microservicios',
+          'Integración Empresarial',
+          'Event-Driven Architecture',
+          'Sistemas Distribuidos',
+          'Cloud Native y Kubernetes'
+        ]; track item) {
+          <div class="p-5 rounded-xl border border-gray-800 bg-gray-900/40 hover:border-rose-500 transition">
+            <span class="text-gray-200 font-medium">
+              {{ item }}
+            </span>
+          </div>
+        }
+      </div>
     </div>
   </div>
-  <h2 class="text-4xl font-semibold">Sobre mí</h2>
-
-  <p class="text-gray-400 mt-6 max-w-2xl mx-auto text-lg">
-    Arquitecto de Software con más de 12 años de experiencia diseñando 
-    sistemas distribuidos y plataformas escalables en entornos financieros 
-    de alta demanda.
-  </p>
-
-  <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">
-    Especializado en integración de microservicios y ecosistemas complejos, 
-    conectando múltiples dominios mediante APIs desacopladas y arquitecturas 
-    orientadas a eventos.
-  </p>
-
-  <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-lg">
-    Enfocado en rendimiento, resiliencia y toma de decisiones basadas en 
-    métricas, con experiencia validando soluciones mediante pruebas de 
-    concepto y monitoreo en producción.
-  </p>
 </section>

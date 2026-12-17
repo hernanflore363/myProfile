@@ -1,0 +1,102 @@
+<section id="experience" class="experience-section" [class.visible]="isVisible()">
+    <div class="experience-container">
+        <!-- Encabezado -->
+        <header class="section-label">
+            <span>06 / TRAYECTORIA PROFESIONAL</span>
+            <span class="label-secondary">EXPERIENCIA</span>
+        </header>
+        <!-- Contenido principal -->
+        <div class="experience-grid">
+            <!-- Columna izquierda -->
+            <div class="experience-intro">
+                <span class="intro-eyebrow">
+                    RECORRIDO PROFESIONAL
+                </span>
+                <h2>
+                    Una carrera construida<br />
+                    <span>a través de sistemas.</span>
+                </h2>
+                <p class="intro-description">
+                    Experiencia en arquitectura, desarrollo de software,
+                    integración empresarial, educación y operación tecnológica.
+                    Una trayectoria enfocada en transformar necesidades del
+                    negocio en soluciones tecnológicas sostenibles.
+                </p>
+                <!-- Especialidades -->
+                <div class="experience-specialties">
+                    <div class="specialty-item">
+                        <span class="specialty-number">01</span>
+                        <span>Arquitectura de Software</span>
+                    </div>
+                    <div class="specialty-item">
+                        <span class="specialty-number">02</span>
+                        <span>Desarrollo e Integración</span>
+                    </div>
+                    <div class="specialty-item">
+                        <span class="specialty-number">03</span>
+                        <span>Infraestructura Tecnológica</span>
+                    </div>
+                    <div class="specialty-item">
+                        <span class="specialty-number">04</span>
+                        <span>Liderazgo Técnico</span>
+                    </div>
+                </div>
+                <div class="experience-summary">
+                    <span class="summary-indicator"></span>
+                    <div>
+                        <strong>9+ años</strong>
+                        <p>de experiencia profesional</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Columna derecha: línea de tiempo -->
+            <div class="experience-timeline">
+                <div class="timeline-line"></div>
+                @for (item of experiences; track item.company + item.period; let i = $index) {
+                <article class="timeline-item" [class.current-position]="item.current" [style.--item-index]="i">
+                    <!-- Marcador -->
+                    <div class="timeline-marker">
+                        <span></span>
+                    </div>
+                    <!-- Información -->
+                    <div class="timeline-content">
+                        <div class="timeline-period">
+                            {{ item.period }}
+                            @if (item.current) {
+                            <span class="current-badge">
+                                ACTUAL
+                            </span>
+                            }
+                        </div>
+                        <h3>{{ item.position }}</h3>
+                        <h4>{{ item.company }}</h4>
+                        <p class="timeline-description">
+                            {{ item.description }}
+                        </p>
+                        @if (item.technologies?.length) {
+                        <div class="timeline-technologies">
+                            @for (technology of item.technologies; track technology) {
+                            <span>{{ technology }}</span>
+                            }
+                        </div>
+                        }
+                    </div>
+                </article>
+                }
+            </div>
+        </div>
+        <!-- Cierre -->
+        <footer class="experience-footer">
+            <div class="footer-decoration">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <p>
+                EXPERIENCIA QUE EVOLUCIONA
+                <strong>CON CADA NUEVO DESAFÍO.</strong>
+            </p>
+            <span class="footer-index">06 / TRAYECTORIA</span>
+        </footer>
+    </div>
+</section>
